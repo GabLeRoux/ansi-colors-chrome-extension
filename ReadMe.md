@@ -47,13 +47,13 @@ There is no build step and nothing to install: `app` holds plain files. After a 
 
 ### Commands
 
-Run the tests. They need Node.js 20 or newer and Chrome (set `CHROME` to its path if it is not found):
+Run the tests. They need Node.js 22 or newer and Chrome (set `CHROME` to its path if it is not found):
 
 ```bash
 npm test
 ```
 
-Create `ansi-colors.zip` for the chrome web store:
+Create `ansi-colors.zip` for the chrome web store, from the last commit:
 
 ```bash
 npm run package

@@ -46,9 +46,9 @@
       else if (code === 49) state.background = '';
       else if (code === 38 || code === 48) {
         const mode = codes.shift();
-        const color = mode === 5 ? color256(codes.shift())
-          : mode === 2 ? `rgb(${codes.splice(0, 3).join(', ')})` : '';
-        state[code === 38 ? 'color' : 'background'] = color;
+        const key = code === 38 ? 'color' : 'background';
+        if (mode === 5 && codes.length >= 1) state[key] = color256(codes.shift());
+        else if (mode === 2 && codes.length >= 3) state[key] = `rgb(${codes.splice(0, 3).join(', ')})`;
       }
     }
     return state;
@@ -76,8 +76,9 @@
   if (!input.includes('\x1b')) return;
 
   const pre = document.createElement('pre');
-  // Control sequences (group 1: parameters, group 2: final byte), other escapes, and backspaces.
-  const escapes = /\x1b(?:\[([0-?]*)[ -/]*([@-~])|[ -/]*[0-~])?|\x08/g;
+  // Control sequences (group 1: parameters, group 2: final byte), OSC such as
+  // window titles and links, other escapes, and backspaces.
+  const escapes = /\x1b(?:\[([0-?]*)[ -/]*([@-~])|\][^\x07\x1b]*(?:\x07|\x1b\\)|[ -/]*[0-~])?|\x08/g;
   let state = {};
   let last = 0;
   for (const match of input.matchAll(escapes)) {

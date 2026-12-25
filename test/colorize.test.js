@@ -57,11 +57,12 @@ const styleOf = (body, text) => body.match(new RegExp(`<span(?: style="([^"]*)")
 
 suite('colorize', { concurrency: 3 }, () => {
   test('colours: 16, 256, RGB, combined with styles', async () => {
-    const { body } = await colorize('\x1b[0;32mgreen\x1b[101mbg\x1b[0m\x1b[1;4;38;5;196mc256\x1b[0;48;2;1;2;3mrgb');
+    const { body } = await colorize('\x1b[0;32mgreen\x1b[101mbg\x1b[0m\x1b[1;4;38;5;196mc256\x1b[0;48;2;1;2;3mrgb\x1b[48;5mincomplete');
     assert.equal(styleOf(body, 'green'), 'color: rgb(0, 170, 0);');
     assert.equal(styleOf(body, 'bg'), 'color: rgb(0, 170, 0); background-color: rgb(255, 85, 85);');
     assert.equal(styleOf(body, 'c256'), 'color: rgb(255, 0, 0); font-weight: bold; text-decoration: underline;');
     assert.equal(styleOf(body, 'rgb'), 'background-color: rgb(1, 2, 3);');
+    assert.equal(styleOf(body, 'incomplete'), 'background-color: rgb(1, 2, 3);');
   });
 
   test('reset: full, empty and per attribute', async () => {
@@ -82,7 +83,7 @@ suite('colorize', { concurrency: 3 }, () => {
   });
 
   test('other escape sequences are removed and line breaks kept', async () => {
-    const { body } = await colorize('one\x1b[K\x1b(B\n\x1b[2Jtwo\x1b');
+    const { body } = await colorize('\x1b]0;title\x07one\x1b[K\x1b(B\n\x1b[2J\x1b]8;;http://x\x1b\\two\x1b');
     assert.match(body, /<pre>/);
     assert.equal(body.replace(/<[^>]*>/g, '').trim(), 'one\ntwo');
   });

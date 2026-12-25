@@ -2,10 +2,10 @@
   "name": "ansi-colors-chrome-extension",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "test": "node --test test/colorize.test.js",
-    "package": "cd app && zip -r -FS ../ansi-colors.zip . -x '.*'"
+    "package": "git archive -o ansi-colors.zip HEAD:app"
   }
 }
