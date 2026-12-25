@@ -2,8 +2,6 @@
 
 Chrome extension that converts ANSI characters to colors on the fly / on button click for the lazy ones. Does what [ansi-html-stream][ansi-html-stream] does but within browser.
 
-*Work in progress* (pressing on button currently strip ansi characters for now) :P
-
 ## Motivation
 
 I once used to run [salt](https://saltstack.com/) commands with [jenkins](https://jenkins.io/), which outputs colored data by default, but it gets unreadable in a webpage! There's a [jenkins plugin for this](https://wiki.jenkins-ci.org/display/JENKINS/AnsiColor+Plugin), but I tought **why not a plugin for chrome itself?** Here it is :)
@@ -11,35 +9,11 @@ I once used to run [salt](https://saltstack.com/) commands with [jenkins](https:
 Here's a related blog post I wrote about ansi characters and colors:
 [Keep saltstack colored output](https://gableroux.com/tips/2016/02/18/keep-saltstack-colored-output/)
 
-## Todo
-
-- [ ] Add support for colors instead of stripping colors
-- [ ] Create an icon
-- [ ] Upgrade all packages
-- [ ] Upgrade node base version (you need node 8 to build this project)
-- [x] Provide ansi stripping capability [strip-ansi][strip-ansi] :tada:
-- [x] Publish
-
 ## Usage
 
-Right now, hitting extension button can convert from this:
-```
-Summary
--------------[0m
-[0;32mSucceeded: 24[0m ([0;32mchanged=3[0m)
-[0;36mFailed:     0[0m
-[0;36m-------------
-Total states run:     24[0m
-```
-to this
-```
-Summary
--------------
-Succeeded: 24 (changed=3)
-Failed: 0
--------------
-Total states run: 24
-```
+Open a page that contains ANSI escape codes, such as a log file, and click the extension's button. The codes are replaced by the colors and styles they stand for.
+
+For files on your computer (`file://` pages), first open the extension's details in [chrome://extensions](chrome://extensions) and turn on **Allow access to file URLs**.
 
 ## Installation
 
@@ -59,52 +33,31 @@ Have fun! :v:
 ## Contributing
 
 * Pull requests are welcome! Please contribute :rocket:
-* This plugin uses [browserify][browserify] in a chrome extension and it works!
-* The plugin was created using [generator-chrome-extension](https://github.com/yeoman/generator-chrome-extension)
 
 ## Development and requirements
 
 1. Clone the repository
-2. Build or watch (see commands section)
-3. Open [chrome://extensions](chrome://extensions)
-4. Check the Developer mode checkbox
+2. Open [chrome://extensions](chrome://extensions)
+3. Check the Developer mode checkbox
 ![chrome-extensions](https://cloud.githubusercontent.com/assets/1264761/23734467/40ac4e3a-044d-11e7-8ef6-d5f3a043767a.png)
-5. Hit `Load unpacked extension...` button
-6. Select the `dist` folder (which contains the `manifest.json` file)
+4. Hit `Load unpacked extension...` button
+5. Select the `app` folder (which contains the `manifest.json` file)
+
+There is no build step and nothing to install: `app` holds plain files. After a change, hit the reload button of the extension.
 
 ### Commands
 
-Install dependencies
+Run the tests. They need Node.js 22 or newer and Chrome (set `CHROME` to its path if it is not found):
 
 ```bash
-npm i
+npm test
 ```
 
-Transform updated source written by ES2015 (default option)
-
-```bash
-npm run gulp-babel
-```
-
-or Using watch to update source continuously
-
-```bash
-npm run watch
-```
-
-Make a production version extension
-
-```bash
-npm run build
-```
-
-Compress and prepare for the chrome web store package (after `npm run build`)
+Create `ansi-colors.zip` for the chrome web store, from the last commit:
 
 ```bash
 npm run package
 ```
-
-More details at [generator-chrome-extension](https://github.com/yeoman/generator-chrome-extension)
 
 ## Problems? Questions?
 See [issues](https://github.com/GabLeRoux/ansi-colors-chrome-extension/issues/)
@@ -113,6 +66,4 @@ See [issues](https://github.com/GabLeRoux/ansi-colors-chrome-extension/issues/)
 
 MIT © [Gabriel Le Breton](https://gableroux.com/)
 
-[strip-ansi]: https://github.com/chalk/strip-ansi
 [ansi-html-stream]: https://github.com/hughsk/ansi-html-stream
-[browserify]: http://browserify.org/

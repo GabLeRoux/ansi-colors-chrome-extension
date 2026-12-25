@@ -1,7 +1,7 @@
 {
   "name": "ansi-colors-chrome-extension",
-  "version": "0.0.5",
-  "manifest_version": 2,
+  "version": "0.1.0",
+  "manifest_version": 3,
   "description": "Renders ansi escape characters on current page (ex: a log file with ansi colors viewed in chrome)",
   "icons": {
     "16": "images/icon-16.png",
@@ -9,16 +9,13 @@
   },
   "default_locale": "en",
   "background": {
-    "scripts": [
-      "scripts/chromereload.js",
-      "scripts/background.js"
-    ]
+    "service_worker": "scripts/background.js"
   },
   "permissions": [
-    "file:///*",
-    "activeTab"
+    "activeTab",
+    "scripting"
   ],
-  "browser_action": {
+  "action": {
     "default_icon": {
       "19": "images/icon-19.png",
       "38": "images/icon-38.png"
